@@ -323,37 +323,50 @@ document.addEventListener('markdown-rendered', buildTOC);
 
 (function() {
   const header = document.querySelector('.header-container');
-  const nav = document.querySelector('.nav');
-  if (!header || !nav) return;
+  const nav = header && header.querySelector('.nav');
+  if (!nav) return;
 
+  const compact = window.matchMedia('(max-width: 900px)');
   const toggle = document.createElement('button');
+  nav.id = nav.id || 'site-navigation';
   toggle.className = 'nav-toggle';
   toggle.type = 'button';
-  toggle.setAttribute('aria-label', 'Toggle navigation');
-  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+    '<path class="menu-lines" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="M5 5l14 14M5 19 19 5"/></svg>' +
+    '<span class="nav-toggle-label">Menu</span>';
+  nav.before(toggle);
 
-  toggle.innerHTML = '<span class="nav-toggle-icon">☰</span><span class="nav-toggle-label">Menu</span>';
-
-  header.appendChild(toggle);
-
-  function setExpanded(isOpen) {
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    nav.classList.toggle('is-open', isOpen);
-    const icon = toggle.querySelector('.nav-toggle-icon');
-    const label = toggle.querySelector('.nav-toggle-label');
-    if (icon && label) {
-      if (isOpen) {
-        icon.textContent = '✕';
-        label.textContent = 'Close';
-      } else {
-        icon.textContent = '☰';
-        label.textContent = 'Menu';
-      }
-    }
+  const normalize = path => path.replace(/\/$/, '');
+  const current = normalize(location.pathname);
+  const tag = document.querySelector('.post-meta .tag-item');
+  for (const link of nav.querySelectorAll('a')) {
+    if (normalize(link.pathname) === current) link.setAttribute('aria-current', 'page');
+    else if (tag && tag.textContent.trim() === link.textContent.trim()) link.setAttribute('aria-current', 'location');
   }
 
-  toggle.addEventListener('click', function() {
-    const isOpen = nav.classList.contains('is-open');
-    setExpanded(!isOpen);
+  function expand(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.querySelector('span').textContent = open ? 'Close' : 'Menu';
+  }
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  expand(false);
+  toggle.addEventListener('click', () => expand(!isOpen()));
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a')) expand(false);
   });
+  function closeOutside(e) {
+    if (isOpen() && !toggle.contains(e.target) && !nav.contains(e.target)) expand(false);
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  observeMediaChange(compact, () => expand(false));
+  window.addEventListener('pageshow', () => expand(false));
 })();

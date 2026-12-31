@@ -643,6 +643,78 @@
   padding-right: 20px;
 }
 
+/* Illustrated journal entries */
+.post.journal {
+  max-width: 46rem;
+  margin-inline: auto;
+  flex-wrap: nowrap;
+}
+
+.journal .post-title {
+  margin-top: 0;
+  letter-spacing: .04em;
+}
+
+.journal .post-content {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.journal .post-content p {
+  margin-bottom: 1.1em;
+}
+
+.journal figure {
+  margin: 1.7em auto;
+}
+
+.journal figure a {
+  display: block;
+  min-width: 0;
+  cursor: zoom-in;
+}
+
+.journal figure img {
+  width: 100%;
+  height: auto;
+}
+
+.journal .diptych {
+  display: grid;
+  grid-template-columns: 1748fr 1440fr;
+  gap: var(--spacing-sm);
+}
+
+.journal .portrait {
+  max-width: min(100%, 24rem);
+}
+
+.journal figcaption {
+  margin-top: .65em;
+  font-size: var(--font-size-small);
+  color: var(--font-color-secondary);
+  text-align: center;
+}
+
+.journal .post-content blockquote {
+  margin: 1em 0 1.6em;
+  padding-inline-start: 1em;
+  border-left: 3px solid var(--color-hr);
+}
+
+@media (min-width: 800px) {
+  .journal .inset {
+    float: right;
+    width: 36%;
+    margin: .35em 0 1.4em 2em;
+  }
+
+  .journal .inset ~ figure {
+    clear: both;
+  }
+}
+
 .post-image-wrapper {
   width: 100%;
   margin: 1.5em auto;
@@ -1066,7 +1138,8 @@ pre code::-webkit-scrollbar-track {
 
   /* Post content font size adjustment */
   .post-content {
-    font-size: clamp(13px, 1.15vw, 14px);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
     letter-spacing: 0.4px;
   }
 
@@ -1186,7 +1259,7 @@ pre code::-webkit-scrollbar-track {
 
   /* Post title adjustment for mobile */
   .post-title {
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-size: 1.3rem;
     margin-bottom: 8px;
   }
 
@@ -1199,7 +1272,7 @@ pre code::-webkit-scrollbar-track {
 
   /* Post content font size adjustment for mobile */
   .post-content {
-    font-size: clamp(13px, 1.1vw, 14px);
+    font-size: 1rem;
     letter-spacing: 0.3px;
   }
 

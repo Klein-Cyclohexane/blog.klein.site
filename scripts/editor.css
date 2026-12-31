@@ -1,0 +1,133 @@
+.local-tools, .local-fields, .local-md {
+  font: 14px/1.6 system-ui, sans-serif;
+  color: var(--font-color);
+}
+.local-tools {
+  position: fixed;
+  z-index: 10010;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  gap: 3px;
+  border-radius: 24px;
+  background: var(--color-background);
+  border: 1px solid var(--color-hr);
+  box-shadow: 0 6px 28px #15223b20;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+.local-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  border-radius: 20px;
+}
+.local-tools [hidden], .local-session article [hidden],
+.local-session .post-toc { display: none !important; }
+.local-tools button:hover { background: var(--color-unactive); }
+.local-tools button.primary { color: var(--color-background); background: var(--font-color); }
+.local-tools button:disabled { opacity: .48; cursor: default; }
+.local-actions { display: flex; gap: 3px; justify-content: center; }
+.local-actions:has([data-action="save"][hidden]) { display: none; }
+.local-formats {
+  display: flex;
+  gap: 2px;
+  border-inline-end: 1px solid var(--color-hr);
+  padding-inline-end: 6px;
+}
+.local-upload-note {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 9px 14px;
+  border: 1px solid var(--color-hr);
+  border-radius: 12px;
+  background: var(--color-background);
+  box-shadow: 0 4px 18px #15223b18;
+  overflow-wrap: anywhere;
+}
+.local-formats button[data-format], .local-formats button.local-picture {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 0;
+  font: 500 16px/1 system-ui, sans-serif;
+  touch-action: manipulation;
+}
+.local-formats button[data-format="bold"] { font-weight: 800; }
+.local-formats button[data-format="italic"] { font: italic bold 20px/1 Georgia, serif; }
+.local-formats button[data-format="strikeThrough"] { text-decoration: line-through; }
+.local-formats button[data-format="underline"] { text-decoration: underline; text-underline-offset: 3px; }
+.local-formats button[aria-pressed="true"] {
+  color: var(--color-background);
+  background: var(--font-color);
+}
+.local-tools button:focus-visible { outline: 2px solid var(--color-link); outline-offset: -2px; }
+.local-tools span:not(:empty) {
+  font-size: 13px;
+  color: var(--font-color-secondary);
+  padding: 0 12px;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+.local-session { padding-bottom: 120px; }
+.local-session .post-content, .local-md { scroll-margin: 80px; }
+.local-writing [contenteditable] {
+  cursor: text;
+  outline: 1px dashed var(--font-color-extra);
+  outline-offset: 7px;
+  border-radius: 4px;
+  caret-color: var(--color-link);
+  scroll-margin-block: 100px;
+}
+.local-writing [contenteditable]:focus { outline: 1.5px solid var(--color-link); }
+.local-fields { margin: 26px 0 20px; text-align: left; }
+.local-fields small { font-size: 13px; color: var(--font-color-secondary); }
+.local-fields textarea, .local-md {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--color-hr);
+  color: var(--color-post-content);
+  font: inherit;
+  outline-color: var(--color-link);
+  background: var(--color-background-code);
+  border-radius: 8px;
+  margin: 6px 0;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.local-md { height: 60vh; font: 15px/1.8 "JetBrains Mono", monospace; }
+@media (max-width: 720px) {
+  .local-session .back-to-top, .local-session .accessibility-widget { display: none; }
+  .local-session { padding-bottom: 158px; }
+  .local-session .local-tools { width: min(370px, calc(100vw - 20px)); }
+  .local-formats { border: 0; padding: 0; }
+  .local-formats button[data-format], .local-formats button.local-picture { width: clamp(36px, 12vw, 42px); height: 42px; }
+  .local-session .local-tools span:not(:empty) { width: auto; max-width: 105px; padding: 0 6px; }
+  .local-session .local-tools button[data-action] { min-height: 42px; }
+  .local-formats:not([hidden]) + .local-actions { width: 100%; }
+}
+@media (max-width: 480px) {
+  .local-fields textarea, .local-md { font-size: 16px; }
+  .local-tools button { padding: 7px 10px; font-size: 13px; }
+  .local-tools span:not(:empty) { width: 100%; padding: 4px; text-align: center; }
+  .local-tools { border-radius: 20px; }
+  .local-writing [contenteditable] { outline-offset: 3px; }
+}

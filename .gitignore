@@ -1,11 +1,44 @@
+# Local source material and unpublished notes
 file/
 images/
-node_modules/
-*.json
-image/*
-*.md
-markdown template.md
+image/
+drafts/
 markdown-demo/
+*.md
 !README.md
 !Slides.md
-scripts/
+
+# Local settings, credentials and image mirrors
+*.json
+.env
+.env.*
+*.dpapi
+*.pem
+*.key
+.klein-blog-images/
+.claude/
+.codex/
+
+# Dependencies, caches and OS files
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Only publish the editor source and docs. Backups and setup state stay local.
+/scripts/*
+!/scripts/dev-server.py
+!/scripts/dev-server.bat
+!/scripts/edit-blog.bat
+!/scripts/editor.js
+!/scripts/editor.css
+!/scripts/post_editor.py
+!/scripts/retiehe.py
+!/scripts/setup-images.bat
+!/scripts/README.md
+!/scripts/test_editor.py
+!/scripts/requirements.txt

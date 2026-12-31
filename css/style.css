@@ -86,27 +86,8 @@ body {
   gap: var(--spacing-md);
 }
 
-/* Mobile nav toggle (hamburger) */
 .nav-toggle {
   display: none;
-  border: 1px solid var(--color-hr);
-  border-radius: 6px;
-  padding: 6px 10px;
-  background: transparent;
-  color: var(--font-color);
-  cursor: pointer;
-  font-size: 0.9rem;
-  line-height: 1;
-  display: none;
-}
-
-.nav-toggle-icon {
-  font-size: 1.1rem;
-  margin-right: 6px;
-}
-
-.nav-toggle-label {
-  font-size: 0.85rem;
 }
 
 .nav li {
@@ -638,51 +619,111 @@ a {
   }
 }
 
-/* Responsive design for tablets */
-@media screen and (max-width: 768px) {
-  /* Header and main container adjustment */
-  .header, .footer, .main {
-    padding: var(--spacing-lg) 5vw var(--spacing-md);
+/* Keep the compact header a single row, including on small tablets. */
+@media screen and (max-width: 900px) {
+  .header {
+    top: 0;
+    overflow: visible;
+    padding: env(safe-area-inset-top, 0px) max(5vw, env(safe-area-inset-right)) 0 max(5vw, env(safe-area-inset-left));
+    background: var(--color-background);
   }
 
-  .header {
-    padding: 40px 5vw 0;
-    top: -40px;
+  .header-container {
+    position: relative;
+    min-height: 62px;
+    gap: 4px;
+  }
+
+  .logo {
+    font-size: clamp(1.05rem, 4.8vw, 1.32rem);
+    margin: 0 auto 0 0;
+    letter-spacing: 0;
+  }
+
+  .header-container .theme-toggle, .nav-toggle {
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
   }
 
   .nav-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 7px;
+    width: auto;
+    min-width: 44px;
+    border: none;
+    background: transparent;
+    padding: 0 10px;
+    color: var(--font-color);
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
   }
+
+  .nav-toggle[aria-expanded="true"], .nav-toggle:hover, .nav li a:hover,
+  .nav a[aria-current="page"], .nav a[aria-current="location"] {
+    background: var(--color-unactive);
+    text-decoration: none;
+  }
+
+  .nav-toggle svg { width: 20px; height: 20px; }
+  .nav-toggle[aria-expanded="true"] .menu-lines,
+  .nav-toggle[aria-expanded="false"] .menu-close { display: none; }
 
   .nav {
+    order: 1;
     width: 100%;
-    margin-top: var(--spacing-xs);
-    margin-left: 0;
-    gap: var(--spacing-sm);
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    background: var(--color-background);
   }
 
-  .theme-toggle {
-    width: 44px;
-    height: 44px;
-    margin-left: 0;
-    align-self: flex-end;
-    margin-top: var(--spacing-sm);
+  /* Without JS, leave the links accessible in normal flow. */
+  .nav-toggle + .nav {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: min(100%, 420px);
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-hr);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(12, 22, 38, .14);
   }
 
-  /* Logo adjustment */
-  .logo {
-    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-    margin-bottom: var(--spacing-sm);
+  .nav-toggle[aria-expanded="false"] + .nav { display: none; }
+  .nav li { padding: 0; }
+  .nav li a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: .95rem;
+    font-weight: 500;
   }
 
-  .nav li {
-    margin-right: 0;
-    margin-bottom: var(--spacing-xs);
-    font-size: 0.9rem;
+  .nav-toggle:focus-visible, .nav a:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: -2px;
+  }
+
+  .breadcrumb, .post-item-title, .archive-item > .title, .post-title {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .footer, .main {
+    padding: var(--spacing-lg) max(5vw, env(safe-area-inset-right)) var(--spacing-md) max(5vw, env(safe-area-inset-left));
   }
 
   /* Post list item adjustment */
@@ -728,61 +769,14 @@ a {
 }
 
 @media screen and (max-width: 480px) {
-  /* Header and main container adjustment for mobile */
-  .header, .footer, .main {
-    padding: var(--spacing-md) 4vw var(--spacing-sm);
+  .main {
+    padding-block: var(--spacing-md) var(--spacing-sm);
   }
 
-  .header {
-    padding: 24px 4vw 0;
-    top: -24px;
-  }
-
-  .nav-toggle {
-    align-self: flex-end;
-  }
-
-  /* Logo adjustment for mobile */
-  .logo {
-    font-size: clamp(1rem, 1.8vw, 1.4rem);
-    margin-bottom: var(--spacing-sm);
-  }
-
-  /* Header container adjustment */
-  .header-container {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
-  }
-
-  /* Navigation adjustment for mobile */
-  .nav {
-    width: 100%;
-    margin-top: var(--spacing-xs);
-    margin-left: 0;
-    gap: var(--spacing-sm);
-    flex-direction: column;
-    align-items: flex-start;
-    display: none;
-  }
-
-  .nav.is-open {
-    display: flex;
-  }
-
-  .nav li {
-    margin-right: 0;
-    margin-bottom: 0;
-    font-size: 0.85rem;
-  }
-
-  .theme-toggle {
-    width: 40px;
-    height: 40px;
-    margin-left: 0;
-    align-self: flex-end;
-    margin-top: var(--spacing-sm);
-  }
+  .nav-toggle-label { display: none; }
+  .header-container { min-height: 56px; }
+  .header-container .theme-toggle { margin-right: -6px; }
+  .theme-toggle-icon .icon { width: 21px; height: 21px; }
 
   /* Post list item adjustment for mobile */
   .post-item {
