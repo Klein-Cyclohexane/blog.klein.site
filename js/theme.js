@@ -257,10 +257,13 @@ function buildTOC() {
     if (!heading.id) {
       const slug = text
         .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
+        .replace(/[^\p{L}\p{N}_\s-]/gu, '')
         .trim()
         .replace(/\s+/g, '-');
-      heading.id = slug || 'section-' + Math.random().toString(36).slice(2, 8);
+      const base = slug || 'section';
+      let id = base;
+      for (let n = 2; document.getElementById(id); n++) id = base + '-' + n;
+      heading.id = id;
     }
 
     const li = document.createElement('li');
@@ -273,6 +276,7 @@ function buildTOC() {
       e.preventDefault();
       const target = document.getElementById(heading.id);
       if (target) {
+        history.replaceState(null, '', '#' + encodeURIComponent(heading.id));
         const rect = target.getBoundingClientRect();
         const offset = window.scrollY + rect.top - 80;
         window.scrollTo({ top: offset, behavior: 'smooth' });
@@ -296,7 +300,13 @@ function buildTOC() {
 }
 
 buildTOC();
-document.addEventListener('markdown-rendered', buildTOC);
+document.addEventListener('markdown-rendered', () => {
+  buildTOC();
+  if (!location.hash) return;
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  document.getElementById(id)?.scrollIntoView();
+});
 
 // Reading progress bar
 (function() {

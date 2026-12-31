@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Klein's Blog</title>
+    <link>https://klein-cyclohexane.github.io/blog.klein.site/</link>
+    <description>Personal essays and technical notes</description>
+    <item>
+      <title>你我沉默在冬日始前</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/12/31/BeforeWinter/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/12/31/BeforeWinter/</guid>
+      <description>【补档】无论是在养育了我直至成年的合肥，还是在此刻身处的上海，我从未真正体验过一个漫长的秋季。</description>
+      <category>Blog</category>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Paris, Reheated</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/11/22/ParisAfterthoughts/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/11/22/ParisAfterthoughts/</guid>
+      <description>我只是一只Coding的大肠杆菌</description>
+      <category>Blog</category>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Long Time No Update</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/10/30/LongTimeNoUpdate/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/10/30/LongTimeNoUpdate/</guid>
+      <description>Really sorry www.</description>
+      <category>Blog</category>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Exactly Zero People Understand My Pain</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/08/18/TwentyMinutesAfterOpening/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/08/18/TwentyMinutesAfterOpening/</guid>
+      <description>The library opens at nine. I got there at 9:20. I checked every floor from the third to the ninth. Not a single seat.</description>
+      <category>Blog</category>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>At the End of the School Year</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/07/31/EndOfTheSchoolYear/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/07/31/EndOfTheSchoolYear/</guid>
+      <description>As we took off from Kunming, all I could see out the window was layer upon layer of clouds. Leafing through the scattered notes I’d kept over the year, I felt like writing.</description>
+      <category>Blog</category>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>形式理性的红利与困局：明清八股文的技术逻辑与制度锁死</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/05/25/FormalRationality/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/05/25/FormalRationality/</guid>
+      <description>GEHA1050 中华文明通论 课程论文：以韦伯"形式理性"为概念工具，探讨明清八股文标准化技术如何支撑科举制度、又如何最终锁死科举制度。</description>
+      <category>Note</category>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Deep-learning enabled generalized inverse design of multi-port radio-frequency and sub-terahertz passives and integrated circuit</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/05/13/GeneralizedInverseDesign/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/05/13/GeneralizedInverseDesign/</guid>
+      <description>分享一篇深度学习模型运用于天线设计的文章</description>
+      <category>Note</category>
+      <pubDate>Wed, 13 May 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Broken Thoughts</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/04/10/BrokenThought/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/04/10/BrokenThought/</guid>
+      <description>I overdosed on Caffeine today.</description>
+      <category>Blog</category>
+      <pubDate>Fri, 10 Apr 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>First try of omakase</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/03/01/First%20try%20of%20omakase/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/03/01/First%20try%20of%20omakase/</guid>
+      <description>This was my first time trying omakase.</description>
+      <category>Blog</category>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>The First iGEM group meeting</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/02/24/The%20First%20iGEM%20group%20meeting/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/02/24/The%20First%20iGEM%20group%20meeting/</guid>
+      <description>I went back to school early to attend the First iGEM group meeting.</description>
+      <category>Blog</category>
+      <pubDate>Tue, 24 Feb 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Bonus for miniCPU project</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/02/08/slides/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/02/08/slides/</guid>
+      <description>Bonus content: RV32I and RV32M implementation for miniCPU project.</description>
+      <category>Note</category>
+      <pubDate>Sun, 08 Feb 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Journey to Beijing</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/31/JourneytoBeijing/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/31/JourneytoBeijing/</guid>
+      <description>After a four-month separation, I took the train to Beijing again.</description>
+      <category>Blog</category>
+      <pubDate>Sat, 31 Jan 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Grade_image_generator</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/21/Grade_image_generator/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/21/Grade_image_generator/</guid>
+      <description>I decided to write a small script that could import an spreadsheet file and then output a visualized score
+          chart.</description>
+      <category>Note</category>
+      <pubDate>Wed, 21 Jan 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Back to high school</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/19/backtohighschool/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/19/backtohighschool/</guid>
+      <description>Today I went back to my high school to see my old teachers.</description>
+      <category>Blog</category>
+      <pubDate>Mon, 19 Jan 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>miniCPU-project</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/18/miniCPU-project/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/18/miniCPU-project/</guid>
+      <description>This is a blog post about the miniCPU project.</description>
+      <category>Note</category>
+      <pubDate>Sun, 18 Jan 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Hello World</title>
+      <link>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/17/hello-world/</link>
+      <guid>https://klein-cyclohexane.github.io/blog.klein.site/2026/01/17/hello-world/</guid>
+      <description>This is Klein's first blog post.</description>
+      <category>Blog</category>
+      <pubDate>Sat, 17 Jan 2026 00:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>

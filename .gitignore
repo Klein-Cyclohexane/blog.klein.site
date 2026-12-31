@@ -10,6 +10,7 @@ markdown-demo/
 
 # Local settings, credentials and image mirrors
 *.json
+!/js/catalog.json
 .env
 .env.*
 *.dpapi
@@ -29,16 +30,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Only publish the editor source and docs. Backups and setup state stay local.
-/scripts/*
-!/scripts/dev-server.py
-!/scripts/dev-server.bat
-!/scripts/edit-blog.bat
-!/scripts/editor.js
-!/scripts/editor.css
-!/scripts/post_editor.py
-!/scripts/retiehe.py
-!/scripts/setup-images.bat
-!/scripts/README.md
-!/scripts/test_editor.py
-!/scripts/requirements.txt
+# Keep the entire local authoring environment off the public site.
+/scripts/

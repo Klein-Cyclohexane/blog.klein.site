@@ -1,46 +1,28 @@
 # Klein's Blog
 
-A personal blog hosted on GitHub Pages. This repository contains the static pages and a local editor for the existing articles. The original layouts came from Hexo 7.3.0. The checked-in HTML can be served directly.
+A personal blog hosted on GitHub Pages. The static site includes full-text search (Ctrl/Cmd + K), a monthly archive, reading estimates, adjacent posts and an image viewer. Use the arrow keys or swipe to change pictures, click to zoom and press Escape to close. The original layouts came from Hexo 7.3.0.
 
-## Preview and edit
+## Writing locally
 
-With Python 3.11 or newer installed, double-click [edit-blog.bat](scripts/edit-blog.bat) on Windows. Alternatively, run this command from the repository root.
+The public site serves static files. The maintainer keeps the writing tools in a separate private checkout under `scripts/`. A public clone contains only the reader-facing site.
 
-```sh
-python scripts/dev-server.py 8767
-```
+1. On the configured Windows computer, double-click `scripts/edit-blog.bat`. Studio opens in your browser on a free local port. Keep the terminal open while writing. If the browser stays closed, open the address printed in the terminal.
+2. Choose **New post**, enter a title, date, category and summary, then write in Markdown. Leave **URL slug** blank to generate one. Drafts autosave locally. Open **Drafts** to resume one.
+3. Use **Preview**, then **Create local post** to add the page to the local archive, search, RSS and sitemap. Review the result with **View and edit**.
+4. To revise a post, choose **archives**, open the article and select **Edit post**. Press Ctrl/Cmd + S to save locally.
+5. Open **Studio → Review changes** and inspect the diff. Only **Commit and push to main** publishes the reviewed article changes. Close the terminal when finished.
 
-Open the [local archive](http://127.0.0.1:8767/blog.klein.site/archives/) and choose a post. The server preserves the site's `/blog.klein.site/` URL prefix.
+**Image uploads are public immediately.** Pasting an image into the editor uploads it to the configured image host, even while a draft is private.
 
-1. Click **编辑文章**. Edit the title, summary and body. Inline Markdown posts open in a source editor with a preview.
-2. Select text to apply bold, italic, strikethrough or underline. On smaller screens, the format controls sit above the save controls.
-3. Click **预览** to review the page, then **保存到本地** or Ctrl/Cmd + S to save. Previous versions are kept in `scripts/backups/`.
+## Read and subscribe
 
-The server listens on `127.0.0.1`. The public blog has no editor backend. Downloading this code lets a reader edit their own copy. Saving a post locally does not push anything to GitHub.
+- Press Ctrl/Cmd + K to search titles, tags and post text.
+- Browse [Archives](https://klein-cyclohexane.github.io/blog.klein.site/archives/) or subscribe to the [RSS feed](https://klein-cyclohexane.github.io/blog.klein.site/feed.xml).
+- GitHub Pages serves the checked-in files under `/blog.klein.site/`. The [sitemap](https://klein-cyclohexane.github.io/blog.klein.site/sitemap.xml) lists the public pages.
 
-## Paste images
+## Origins
 
-Image hosting is optional. On Windows, install Node.js 24 and run `python -m pip install -r scripts/requirements.txt`. Then open [setup-images.bat](scripts/setup-images.bat) to connect a Retinbox account. The setup window stores the API key under the current Windows user with DPAPI.
-
-Paste an image into the body or select it with the picture button. **Pictures become public immediately**, even before the article is saved. The editor inserts the hosted URL at the cursor in HTML or Markdown.
-
-Use the new image site exclusively with this editor. The CLI mirrors a local collection, so a later upload may remove files added manually to the same site. Keep the images and manifest backed up together. See the [editor guide](scripts/README.md) for supported formats, recovery instructions and offline tests.
-
-## Project layout
-
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Homepage, post summaries and links |
-| `YYYY/MM/DD/slug/index.html` | Dated articles |
-| `archives/` and `tags/` | Archive and Blog, Note, Gallery and Lyrics indexes |
-| `about/` and `404.html` | About page and missing-page fallback |
-| `css/` | Light and dark themes, responsive navigation, article and gallery layouts |
-| `js/` | Theme and reading controls, table of contents, syntax highlighting, Markdown and gallery interactions |
-| `scripts/` | Local preview, editor, image hosting and tests |
-
-## Publish
-
-Review the changed articles and their index entries with `git status` and `git diff`. Stage only the files intended for publication, inspect `git diff --cached`, commit and push to the site's publishing branch. The site uses static HTML, CSS and JavaScript. The Python server and image-host credentials stay on the editor's machine.
+The original static pages were generated with [Hexo 7.3.0](https://github.com/hexojs/hexo/releases/tag/v7.3.0) by the Hexo project ([source](https://github.com/hexojs/hexo/tree/v7.3.0), [MIT license](https://github.com/hexojs/hexo/blob/v7.3.0/LICENSE)). The current blog adds its own static indexes, search, reading controls and local writing workflow.
 
 
 
