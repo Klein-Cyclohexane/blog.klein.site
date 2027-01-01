@@ -336,6 +336,14 @@ document.addEventListener('markdown-rendered', () => {
   const nav = header && header.querySelector('.nav');
   if (!nav) return;
 
+  const explore = document.createElement('li');
+  const entry = document.createElement('a');
+  entry.href = '/blog.klein.site/footprints/';
+  entry.textContent = 'Explore';
+  if (document.querySelector('.explore')) entry.setAttribute('aria-current', 'location');
+  explore.append(entry);
+  nav.querySelector('a[href$="/archives"], a[href$="/archives/"]')?.closest('li').before(explore);
+
   const compact = window.matchMedia('(max-width: 900px)');
   const toggle = document.createElement('button');
   nav.id = nav.id || 'site-navigation';

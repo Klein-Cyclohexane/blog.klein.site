@@ -160,5 +160,23 @@
     "tag": "Page",
     "url": "/blog.klein.site/tags/Lyrics/",
     "text": "Lyrics Lyric excerpts, photos, and listening notes Enable JavaScript to browse the tracks."
+  },
+  {
+    "title": "Footprints",
+    "tag": "Page",
+    "url": "/blog.klein.site/footprints/",
+    "text": "Places in my writing Paris Beijing Hefei Shanghai Kunming Natural Earth Paris 48.86° N 2.35° E 2026.11.22 Paris, Reheated Blog Beijing 39.90° N 116.41° E 2026.01.31 Journey to Beijing Blog Hefei 31.82° N 117.23° E 2026.08.18 Exactly Zero People Understand My Pain Blog 2026.01.19 Back to high school Blog 2025.11.16 你我沉默在冬日始前 Archived in 2026 Blog Shanghai 31.23° N 121.47° E 2026.02.24 The First iGEM group meeting Blog 2025.11.16 你我沉默在冬日始前 Archived in 2026 Blog Kunming 25.04° N 102.71° E 2026.07.31 At the End of the School Year Blog Gallery →"
+  },
+  {
+    "title": "Projects",
+    "tag": "Page",
+    "url": "/blog.klein.site/projects/",
+    "text": "ShanghaiTech-China iGEM Wiki Our 2026 team wiki, from the first group meeting in February to the last two weeks before Wiki Freeze. Team wiki ↗ First meeting Paris, Reheated Web development Array Antenna Research How do the positions and excitations of individual antennas shape the beam they produce together? Electromagnetics Skyrmion Studying how the polarization of an electromagnetic field twists across a plane using a dual-polarized transmission array. Electromagnetics miniCPU A processor project covering the RV32I instruction set and the RV32M extension for multiplication and division. Project report Implementation notes RISC-V"
+  },
+  {
+    "title": "2026 in Review",
+    "tag": "Page",
+    "url": "/blog.klein.site/review/2026/",
+    "text": "16 posts 44 min read 27 images in posts 5 cities → At seven one evening in February, our first iGEM meeting began on a nearly empty campus in Shanghai. In July, somewhere above Kunming , I put down my e-book and started reading the notes I’d kept all year. By November, I was writing about Paris and the scramble to finish the wiki. The last post of the year goes back to the autumn before it. I wrote 《你我沉默在冬日始前》 in November 2025 and brought it here on December 31. All posts 01.17 Hello World Blog 01.18 miniCPU-project Note 01.19 Back to high school Blog 01.21 Grade_image_generator Note 01.31 Journey to Beijing Blog 02.08 Bonus for miniCPU project Note 02.24 The First iGEM group meeting Blog 03.01 First try of omakase Blog 04.10 Broken Thoughts Blog 05.13 Deep-learning enabled generalized inverse design of multi-port radio-frequency and sub-terahertz passives and integrated circuit Note 05.25 形式理性的红利与困局：明清八股文的技术逻辑与制度锁死 Note 07.31 At the End of the School Year Blog 08.18 Exactly Zero People Understand My Pain Blog 10.30 Long Time No Update Blog 11.22 Paris, Reheated Blog 12.31 你我沉默在冬日始前 Blog"
   }
 ]

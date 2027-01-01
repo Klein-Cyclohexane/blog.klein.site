@@ -139,10 +139,10 @@
     feed.href = base + 'feed.xml';
     timeline.append(feed);
   }
-  const article = document.querySelector('article.post');
-  const content = article?.querySelector('.post-content');
-  if (!content || !article.querySelector('.post-meta')) return;
-  catalog().then(items => {
+  const article = document.querySelector('article.post .post-meta')?.closest('article.post');
+  const content = article?.querySelector('.post-content') || document.querySelector('[data-photos]');
+  if (!content) return;
+  if (article) catalog().then(items => {
     const posts = items.filter(x => x.date);
     const here = decodeURIComponent(location.pathname).replace(/\/(?:index\.html)?$/, '') + '/';
     const i = posts.findIndex(item => item.url === here);
@@ -186,7 +186,7 @@
   }
   function openImage(image) {
     if (document.body.classList.contains('local-session')) return;
-    pictures = [...content.querySelectorAll('img')].filter(isPhoto);
+    pictures = [...content.querySelectorAll('img')].filter(img => isPhoto(img) && !img.closest('[hidden]'));
     if (!pictures.includes(image)) return;
     show(pictures.indexOf(image));
     viewer.showModal();

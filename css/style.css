@@ -14,7 +14,7 @@ body {
   width: 100%;
   max-width: var(--main-width);
   margin: 0 auto;
-  padding: var(--spacing-xl) 8vw var(--spacing-md);
+  padding: var(--spacing-xl) min(8vw, 108px) var(--spacing-md);
   background: var(--color-background);
   overflow-x: hidden;
 }
@@ -53,7 +53,7 @@ body {
   top: -48px;
   background: inherit;
   margin: 0 auto;
-  padding: 64px 8vw 0;
+  padding: 64px min(8vw, 108px) 0;
   z-index: 100;
 }
 
@@ -88,6 +88,11 @@ body {
 
 .nav-toggle {
   display: none;
+}
+
+/* Keep the navigation and reading controls together once the layout stops growing. */
+@media (min-width: 1250px) {
+  .header-container, .nav { gap: 18px; }
 }
 
 .nav li {
