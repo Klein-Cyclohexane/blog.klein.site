@@ -1,111 +1,136 @@
 import { genres } from "./tracks.js";
 
-const previewCount = 3;
-const params = new URLSearchParams(window.location.search);
-const genreId = params.get("genre");
-const trackId = params.get("track");
-const content = document.querySelector(".lyrics-content");
-const path = document.querySelector(".lyrics-path");
-const heading = document.querySelector(".lyrics-intro h1");
-const description = document.querySelector(".lyrics-description");
+const years = document.querySelector(".lyrics-years");
+const layout = document.querySelector(".lyrics-layout");
+const entry = document.querySelector(".lyrics-entry");
+const meta = document.querySelector(".lyrics-meta");
+const list = document.querySelector(".lyrics-list ol");
+const narrow = window.matchMedia("(max-width: 720px)");
+let currentYear;
 
-function lyricsHref(genre, track) {
-  const query = new URLSearchParams({ genre: genre.id });
-  if (track) query.set("track", track.id);
-  return `?${query}`;
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
 }
 
-function appendPathLink(label, href) {
-  const link = document.createElement("a");
-  link.textContent = label;
-  link.href = href;
-  path.append(link);
-  path.hidden = false;
+function link(text, href) {
+  const a = element("a", "", text);
+  a.href = href;
+  return a;
 }
 
-function setPageTitle(title, subtitle) {
-  heading.textContent = title;
-  description.textContent = subtitle ?? "";
-  description.hidden = !subtitle;
-  document.title = `${title} · Lyrics · Klein's Blog`;
-  document.querySelector('.nav [aria-current="page"]').removeAttribute("aria-current");
+function localLink(year, track) {
+  const params = new URLSearchParams({genre: year.id});
+  if (track) params.set("track", track.id);
+  return link(track ? "" : year.title, "?" + params);
 }
 
-function trackCount(genre) {
-  const count = genre.tracks.length;
-  return `${count} ${count === 1 ? "track" : "tracks"}`;
+function netease(label, type, id) {
+  const a = link(label + " ↗", "https://music.163.com/" + type + "?id=" + id);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
 }
 
-function buildTrackGrid(genre, tracks) {
-  const grid = document.createElement("ul");
-  grid.className = "lyrics-grid";
-  tracks.forEach((track) => {
-    const card = document.querySelector("#lyrics-card").content.cloneNode(true);
-    card.querySelector("a").href = lyricsHref(genre, track);
-    card.querySelector("img").src = track.image;
-    card.querySelector(".lyrics-card-title").textContent = track.title;
-    const caption = card.querySelector(".lyrics-card-caption");
-    if (track.caption) {
-      caption.textContent = track.caption;
-    } else {
-      caption.remove();
-    }
-    grid.append(card);
+function art(track, large = false) {
+  const cover = element("span", "track-art");
+  const image = new Image();
+  image.alt = large ? track.alt || track.album + " cover" : "";
+  image.referrerPolicy = "no-referrer";
+  image.decoding = "async";
+  image.onerror = () => { cover.textContent = track.title.slice(0, 1); };
+  image.src = track.image + (track.image.includes(".music.126.net/") ?
+    (large ? "?param=720y720" : "?param=120y120") : "");
+  cover.append(image);
+  return cover;
+}
+
+function duration(tracks) {
+  let seconds = 0;
+  for (const track of tracks) {
+    if (!track.duration) return "";
+    const [m,s] = track.duration.split(":").map(Number);
+    seconds += 60 * m + s;
+  }
+  return " · " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+function showList(year) {
+  const count = year.tracks.length;
+  meta.replaceChildren(element("span", "", count + (count === 1 ? " track" : " tracks") + duration(year.tracks)));
+  if (year.playlistId) meta.append(netease("NetEase playlist", "playlist", year.playlistId));
+  list.replaceChildren();
+  year.tracks.forEach((track, i) => {
+    const a = localLink(year, track);
+    const title = element("span", "track-title", track.title);
+    const info = element("span", "track-info");
+    info.append(title, element("span", "track-artist", track.artist || track.caption));
+    a.append(element("span", "track-number", String(i+1).padStart(2, "0")),
+      art(track), info, element("span", "track-time", track.duration));
+    const row = document.createElement("li");
+    row.append(a);
+    list.append(row);
   });
-  return grid;
+  for (const a of years.children) {
+    if (a.textContent === year.title) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  currentYear = year;
 }
 
-function renderOverview() {
-  genres.forEach((genre) => {
-    const section = document.querySelector("#lyrics-genre").content.cloneNode(true);
-    section.querySelector("h2").textContent = genre.title;
-    const viewAll = section.querySelector("a");
-    viewAll.href = lyricsHref(genre);
-    viewAll.setAttribute("aria-label", `View all ${genre.title} tracks (${trackCount(genre)})`);
-    section.querySelector("section").append(buildTrackGrid(genre, genre.tracks.slice(0, previewCount)));
-    content.append(section);
-  });
-}
-
-function renderGenre(genre) {
-  appendPathLink("← Lyrics", "./");
-  setPageTitle(genre.title, `${genre.description} · ${trackCount(genre)}`);
-  content.append(buildTrackGrid(genre, genre.tracks));
-}
-
-function renderTrack(genre, track) {
-  appendPathLink("← Lyrics", "./");
-  appendPathLink(genre.title, lyricsHref(genre));
-  setPageTitle(track.title, track.caption);
-
-  const entry = document.querySelector("#lyrics-entry").content.cloneNode(true);
-  const image = entry.querySelector("img");
-  image.src = track.image;
-  image.alt = track.alt;
+function showTrack(year, track) {
+  const info = element("div", "track-detail");
+  const heading = element("h2", "", track.title);
+  heading.tabIndex = -1;
+  info.append(heading, element("p", "artist", track.artist || track.caption));
+  if (track.album && track.album !== track.title) info.append(element("p", "album", track.album));
+  if (track.songId) info.append(netease("Open in NetEase", "song", track.songId));
+  entry.replaceChildren(art(track, true), info);
   if (track.excerpt) {
-    entry.querySelector("blockquote").textContent = track.excerpt;
-  } else {
-    entry.querySelector(".lyrics-excerpt").remove();
+    const excerpt = element("blockquote", "", track.excerpt);
+    if (track.source) excerpt.cite = track.source;
+    entry.append(excerpt);
   }
-  const note = entry.querySelector(".lyrics-note");
-  if (track.note) {
-    note.querySelector("p").textContent = track.note;
-  } else {
-    note.remove();
+  if (track.note) entry.append(element("p", "track-note", track.note));
+  for (const [i, li] of Array.from(list.children).entries()) {
+    if (year.tracks[i] === track) li.firstElementChild.setAttribute("aria-current", "true");
+    else li.firstElementChild.removeAttribute("aria-current");
   }
-  content.append(entry);
 }
 
-const genre = genres.find((item) => item.id === genreId);
-const track = genre?.tracks.find((item) => item.id === trackId);
-
-if (genreId === null && trackId === null) {
-  renderOverview();
-} else if (track) {
-  renderTrack(genre, track);
-} else if (genre && trackId === null) {
-  renderGenre(genre);
-} else {
-  appendPathLink("← Lyrics", "./");
-  setPageTitle("Page unavailable", "This genre or track could not be found.");
+function render(jump = false) {
+  const params = new URLSearchParams(location.search);
+  const year = genres.find(item => item.id === (params.get("genre") ?? genres[0].id));
+  const id = params.get("track");
+  const track = year && (id === null ? year.tracks[0]
+    : year.tracks.find(item => item.id === id || item.songId === id));
+  if (!track) {
+    entry.replaceChildren(link("Track unavailable. Back to Lyrics →", "./"));
+    list.replaceChildren();
+    meta.replaceChildren();
+    currentYear = null;
+    return;
+  }
+  document.title = (params.has("track") ? track.title + " · " : "") + "Lyrics · Klein’s Blog";
+  if (currentYear !== year) showList(year);
+  showTrack(year, track);
+  if (jump && narrow.matches) {
+    entry.querySelector("h2").focus({preventScroll: true});
+    layout.scrollIntoView({block: "start"});
+  }
 }
+
+for (const year of genres) years.append(localLink(year));
+function select(event) {
+  const a = event.target.closest("a");
+  if (!a || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  if (location.href !== a.href) history.pushState(null, "", a.href);
+  render(event.currentTarget === list);
+}
+years.addEventListener("click", select);
+list.addEventListener("click", select);
+window.addEventListener("popstate", () => render());
+render();

@@ -48,7 +48,9 @@
       for (const genre of genres) {
         for (const track of genre.tracks) {
           const params = new URLSearchParams({genre: genre.id, track: track.id});
-          tracks.push({title: track.title, tag: 'Lyrics', text: genre.title, url: base + 'tags/Lyrics/?' + params});
+          const details = [track.artist, genre.title, track.album !== track.title && track.album, track.alias]
+            .filter(Boolean).join(' · ');
+          tracks.push({title: track.title, tag: 'Lyrics', text: details, url: base + 'tags/Lyrics/?' + params});
         }
       }
     } catch { /* Search articles even if the optional music page is unavailable. */ }

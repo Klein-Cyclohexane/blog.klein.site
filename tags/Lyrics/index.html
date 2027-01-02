@@ -35,50 +35,19 @@
   </header>
 
   <main class="main lyrics">
-    <nav class="lyrics-path" aria-label="Lyrics navigation" hidden></nav>
     <header class="lyrics-intro">
       <h1>Lyrics</h1>
-      <p class="lyrics-description">Lyric excerpts, photos, and listening notes</p>
+      <nav class="lyrics-years" aria-label="Listening year"></nav>
     </header>
-    <div class="lyrics-content"></div>
-    <noscript>
-      <p>Enable JavaScript to browse the tracks.</p>
-    </noscript>
+    <div class="lyrics-layout">
+      <article class="lyrics-entry" aria-live="polite" aria-atomic="true"></article>
+      <section class="lyrics-list" aria-label="Track list">
+        <div class="lyrics-meta"></div>
+        <ol></ol>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to browse the tracks.</p></noscript>
   </main>
-
-  <template id="lyrics-genre">
-    <section class="lyrics-genre">
-      <header class="lyrics-genre-header">
-        <h2></h2>
-        <a class="lyrics-view-all">View all <span aria-hidden="true">→</span></a>
-      </header>
-    </section>
-  </template>
-
-  <template id="lyrics-card">
-    <li>
-      <a class="lyrics-card">
-        <img alt="" width="960" height="600" decoding="async">
-        <span class="lyrics-card-title"></span>
-        <span class="lyrics-card-caption"></span>
-      </a>
-    </li>
-  </template>
-
-  <template id="lyrics-entry">
-    <article class="lyrics-entry">
-      <img class="lyrics-entry-image" width="960" height="600" decoding="async">
-      <div class="lyrics-entry-text">
-        <section class="lyrics-excerpt">
-          <h2>Lyric excerpt</h2>
-          <blockquote></blockquote>
-        </section>
-        <section class="lyrics-note">
-          <p></p>
-        </section>
-      </div>
-    </article>
-  </template>
 
   <footer class="footer"><span>Copyright © 2026 Klein</span></footer>
   <script src="../../js/theme.js"></script>
